@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Periodic Table of Gemini — 118 Elements × 6 Models · 3D DOF, Themes & Sound (v2.3)</title>
+  <title>The Periodic Table of Gemini — 118 Elements × 6 Models</title>
   <meta name="description" content="Interactive 118-element Periodic Table of Gemini featuring the 6 Gemini element models (Hydrogen, Helium, Carbon, Neon, Argon [Retired], Nano Banana) and bilingual science trivia." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="The Periodic Table of Gemini" />
@@ -1702,6 +1702,32 @@
       html[data-depth="on"] .el-tile.dof-far {
         filter: none !important;
         transform: none !important;
+      }
+    }
+
+    /* v2.4 Final Polish & Responsive Tweaks */
+    .style-switcher {
+      flex-wrap: wrap;
+    }
+
+    .info-dock {
+      transition: border-color 0.25s ease, background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .dock-preview {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+    }
+
+    .info-dock:hover .dock-preview {
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    @media (max-width: 900px) {
+      .style-btn span:not(.style-swatch) {
+        font-size: 0.68rem;
+      }
+      .model-switcher-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
   </style>
