@@ -7,19 +7,20 @@
 
 ## 项目简介
 
-**The Periodic Table of Gemini** 是对 Google Gemini 网页版隐藏彩蛋 **The Periodic Table of Gemini** 的完整致敬与交互式开源还原（长按或连续点击模型选择器触发）。页面以暗夜霓虹视觉呈现全部 **118 个化学元素**，高亮还原 **5 大 Gemini 彩蛋模型**（`H`、`C`、`Ne`、`Ar`、`K`）与截图原文中的 **50 Sn（Tin）** 条目，并提供中英双语切换、实时检索、类别筛选与长按彩蛋波浪动效。
+**The Periodic Table of Gemini** 是对 Google Gemini 网页版隐藏彩蛋 **The Periodic Table of Gemini** 的完整致敬与交互式开源还原（长按或连续点击模型选择器触发）。页面以暗夜霓虹视觉呈现全部 **118 个化学元素**，高亮还原 **6 大 Gemini 模型（含 Helium NEW · Argon 已退役）**（`H`、`C`、`Ne`、`Ar`、`K`）与截图原文中的 **50 Sn（Tin）** 条目，并提供中英双语切换、实时检索、类别筛选与长按彩蛋波浪动效。
 
 ---
 
-## 5 大 Gemini 彩蛋模型（H / C / Ne / Ar / K）
+## 6 大 Gemini 模型（H / He / C / Ne / Ar / K）
 
-| 序数 | 符号 | 元素 | 对应模型 / 彩蛋 | 定位与特点 |
-| :---: | :---: | :--- | :--- | :--- |
-| 1 | **H** | Hydrogen · 氢 | **Gemini 4 Hydrogen** | 快速日常主力与高频编码，约 165–170 tok/s，API `$1.50/$7.50` |
-| 6 | **C** | Carbon · 碳 | **Gemini 4 Carbon** | 深度推理与长周期任务旗舰，标准价 `$4/$20`（11 月促销 `$2/$10`） |
-| 10 | **Ne** | Neon · 氖 | **Gemini 4 Neon** | 复杂工程、代码智能体与科学工作中坚，约 110 tok/s，API `$3/$15` |
-| 18 | **Ar** | Argon · 氩 | **Gemini 4 Argon** | Carbon 高效版，单轮消耗更低，标准价 `$4/$20`（11 月促销 `$2/$10`） |
-| 19 | **K** | Potassium · 钾 | **Nano Banana** | 图像模型彩蛋，因香蕉富含钾元素而被藏在 K 的位置 |
+| 序数 | 符号 | 元素 | 对应模型 / 彩蛋 | 状态 | 定位与特点 |
+| :---: | :---: | :--- | :--- | :---: | :--- |
+| 1 | **H** | Hydrogen · 氢 | **Gemini 4 Hydrogen** | 在役 | 快速日常主力与高频编码（已由 Helium 接棒升级），约 165–170 tok/s，API `$1.50/$7.50` |
+| 2 | **He** | Helium · 氦 | **Gemini Helium** | **NEW** | 2026-12-18 发布，Hydrogen 超高速继承者，约 251 tok/s，1M 上下文，5 档思考，API `$1.50/$7.50`（Batch `$0.75/$3.75`） |
+| 6 | **C** | Carbon · 碳 | **Gemini 4 Carbon** | 在役 | 深度推理与长周期任务旗舰，1M 上下文，标准价 `$4/$20`（已承接 Argon 路由） |
+| 10 | **Ne** | Neon · 氖 | **Gemini 4 Neon** | 在役 | 复杂工程、代码智能体与科学工作中坚，约 110 tok/s，API `$3/$15` |
+| 18 | **Ar** | Argon · 氩 | **Gemini 4 Argon** | **已退役** | 2026-12-15 正式退役（12-01 弃用），现有 API 请求自动路由至 Carbon |
+| 19 | **K** | Potassium · 钾 | **Nano Banana** | 彩蛋 | 图像模型彩蛋，因香蕉富含钾元素而被藏在 K 的位置 |
 
 > **官方截图原文保留**：**50 Sn（Tin · 锡）** 完整保留截图原文标签 `Bronze age - CuSn` 与英文介绍 `"Just 12% tin in copper launched the Bronze Age — Latin 'stannum' gives Sn."`；其余元素结合同样的一句话化学科普 / 词源彩蛋风格整理为中英双语。
 

@@ -9,22 +9,25 @@ Google 在 Gemini 网页版中加入了隐藏彩蛋 **The Periodic Table of Gemi
 
 > **数据说明**：下表完整保留了 5 个官方彩蛋模型定位（见 [r/IndiaTech](https://www.reddit.com/r/IndiaTech/comments/1y2jr42/google_turned_geminis_model_picker_into_a/) 与 [Valyu 对比](https://www.valyu.ai/blogs/gemini-4-neon-vs-carbon-vs-hydrogen-vs-argon)）以及截图原文中的 **50 Sn（Tin）** 条目；因谷歌前端全部 118 条官方原文尚未被完整公开归档，其余元素按同样的一句话风格整理为中英双语科普。
 
-## 5 大 Gemini 彩蛋模型一览
+## 6 大 Gemini 模型一览（2026-12 更新）
 
-| 序数 | 符号 | 元素 | 对应模型 / 彩蛋 | 定位与特点 |
-| :---: | :---: | :--- | :--- | :--- |
-| 1 | **H** | Hydrogen · 氢 | **Gemini 4 Hydrogen** | 快速日常主力与高频编码，约 165–170 tok/s，API $1.50/$7.50（[Valyu](https://www.valyu.ai/blogs/gemini-4-neon-vs-carbon-vs-hydrogen-vs-argon)） |
-| 6 | **C** | Carbon · 碳 | **Gemini 4 Carbon** | 深度推理与长周期任务旗舰，标准价 $4/$20（11 月促销 $2/$10，[Valyu](https://www.valyu.ai/blogs/gemini-4-neon-vs-carbon-vs-hydrogen-vs-argon)） |
-| 10 | **Ne** | Neon · 氖 | **Gemini 4 Neon** | 复杂工程、代码智能体与科学工作中坚，约 110 tok/s，API $3/$15（[Valyu](https://www.valyu.ai/blogs/gemini-4-neon-vs-carbon-vs-hydrogen-vs-argon)） |
-| 18 | **Ar** | Argon · 氩 | **Gemini 4 Argon** | Carbon 高效版，单轮消耗更低，标准价 $4/$20（11 月促销 $2/$10，[Valyu](https://www.valyu.ai/blogs/gemini-4-neon-vs-carbon-vs-hydrogen-vs-argon)） |
-| 19 | **K** | Potassium · 钾 | **Nano Banana** | 图像模型彩蛋，因香蕉富含钾元素而被藏在 K 的位置（[r/IndiaTech](https://www.reddit.com/r/IndiaTech/comments/1y2jr42/google_turned_geminis_model_picker_into_a/)） |
+| 序数 | 符号 | 元素 | 对应模型 / 彩蛋 | 状态 | 定位与特点 |
+| :---: | :---: | :--- | :--- | :---: | :--- |
+| 1 | **H** | Hydrogen · 氢 | **Gemini 4 Hydrogen** (`gemini-4-hydrogen`) | 在役 | 快速日常主力与高频编码（2026-11-12 发布，已由 Helium 接棒升级），约 165–170 tok/s，API $1.50/$7.50 |
+| 2 | **He** | Helium · 氦 | **Gemini Helium** (`gemini-helium`) | **NEW** | Hydrogen 超高速继承者（2026-12-18 发布），约 251 tok/s，1M 上下文，5 档思考，API $1.50/$7.50（Batch $0.75/$3.75） |
+| 6 | **C** | Carbon · 碳 | **Gemini 4 Carbon** (`gemini-4-carbon`) | 在役 | 深度推理与长周期任务旗舰（2026-11-10 发布），1M 上下文，标准价 $4/$20（已承接 Argon 路由） |
+| 10 | **Ne** | Neon · 氖 | **Gemini 4 Neon** (`gemini-4-neon`) | 在役 | 复杂工程、代码智能体与科学工作中坚（2026-11-18 发布），约 110 tok/s，API $3/$15 |
+| 18 | **Ar** | Argon · 氩 | **Gemini 4 Argon** (`gemini-4-argon`) | **已退役** | 2026-09-30 首发，2026-12-01 弃用，**2026-12-15 正式退役**，现有 API 请求自动路由至 Carbon |
+| 19 | **K** | Potassium · 钾 | **Nano Banana** | 彩蛋 | 图像模型彩蛋，因香蕉富含钾元素而被藏在 K 的位置（[r/IndiaTech](https://www.reddit.com/r/IndiaTech/comments/1y2jr42/google_turned_geminis_model_picker_into_a/)） |
+
+> **传闻 / 内部代号备注**：社区与评测中曾出现 `O`（Oxygen）、`Co`（Cobalt）、`Kr`（Krypton）、`Xe`（Xenon）等未官宣代号，截至 2026-12 尚未正式发布，暂不列入官方徽章。
 
 ## 全 118 个元素一句话整理（中英双语）
 
 | 序数 | 符号 | 名称 | 相对原子质量 | 标签 | 一句话介绍（EN / 中文） |
 | :---: | :---: | :--- | :---: | :--- | :--- |
 | 1 | **H** | Hydrogen · 氢 **`[Gemini 彩蛋]`** | 1.008 | Universe fuel · 宇宙燃料 | Makes up roughly 75% of all normal matter and powers every star through nuclear fusion.<br>占宇宙普通物质质量约 75%，通过核聚变点亮了几乎所有恒星。 |
-| 2 | **He** | Helium · 氦 | 4.0026 | Sun element · 太阳元素 | Discovered in the Sun's spectrum in 1868 nearly thirty years before it was ever found on Earth.<br>1868 年先在太阳光谱中被发现，比在地球上找到它早了将近三十年。 |
+| 2 | **He** | Helium · 氦 **`[Gemini NEW]`** | 4.0026 | Sun element · 太阳元素 | Discovered in the Sun's spectrum in 1868 nearly thirty years before it was ever found on Earth.<br>1868 年先在太阳光谱中被发现，比在地球上找到它早了将近三十年。 |
 | 3 | **Li** | Lithium · 锂 | 6.94 | Lightest metal · 最轻金属 | So light it floats on water and powers modern rechargeable batteries from phones to EVs.<br>密度小到能浮在水面上，是现代手机和电动车锂电池的核心。 |
 | 4 | **Be** | Beryllium · 铍 | 9.0122 | Emerald heart · 祖母绿之芯 | Gives emeralds and aquamarines their crystal structure and forms the James Webb Space Telescope's mirrors.<br>构成祖母绿与海蓝宝石的晶格骨架，也是韦伯太空望远镜主镜的材料。 |
 | 5 | **B** | Boron · 硼 | 10.81 | Heatproof glass · 耐热玻璃 | Turns ordinary glass into thermal-shock-resistant borosilicate labware like Pyrex.<br>加入玻璃后可制成耐急冷急热的硼硅玻璃，广泛用于实验室器皿。 |
@@ -40,7 +43,7 @@ Google 在 Gemini 网页版中加入了隐藏彩蛋 **The Periodic Table of Gemi
 | 15 | **P** | Phosphorus · 磷 | 30.974 | Light bearer · 带来光芒 | Named 'light-bearer' in Greek after an alchemist accidentally isolated its glowing white form from urine in 1669.<br>希腊语意为“发光者”，1669 年炼金术士从尿液中意外提炼出会发微光的白磷。 |
 | 16 | **S** | Sulfur · 硫 | 32.06 | Volcanic yellow · 火山之黄 | Known as brimstone since antiquity, it vulcanizes rubber and gives garlic and hot springs their sharp aroma.<br>古代称为硫磺，能用来硫化橡胶，也是大蒜与温泉独特气味的来源。 |
 | 17 | **Cl** | Chlorine · 氯 | 35.45 | Clean water · 净水卫士 | A pale yellow-green gas that pairs with sodium to make table salt and disinfects drinking water worldwide.<br>淡黄绿色气体，与钠结合就是日常食盐，也用于全球饮用水的杀菌消毒。 |
-| 18 | **Ar** | Argon · 氩 **`[Gemini 彩蛋]`** | 39.948 | The lazy one · 懒惰气体 | Named from Greek 'argos' meaning lazy, it makes up nearly 1% of air and shields delicate welds and museum documents.<br>得名于希腊语“懒惰”，占空气近 1%，常用于焊接保护气与博物馆珍贵文献封存。 |
+| 18 | **Ar** | Argon · 氩 **`[Gemini 已退役→Carbon]`** | 39.948 | The lazy one · 懒惰气体 | Named from Greek 'argos' meaning lazy, it makes up nearly 1% of air and shields delicate welds and museum documents.<br>得名于希腊语“懒惰”，占空气近 1%，常用于焊接保护气与博物馆珍贵文献封存。 |
 | 19 | **K** | Potassium · 钾 **`[Gemini 彩蛋]`** | 39.098 | Nano Banana · 香蕉与钾-40 | Bananas are famously rich in potassium — and even faintly radioactive due to trace potassium-40; Latin 'kalium' gives K.<br>香蕉富含钾元素，且因含微量钾-40 而带有极微弱的天然放射性；符号 K 源自拉丁语 kalium。 |
 | 20 | **Ca** | Calcium · 钙 | 40.078 | Bones & chalk · 骨骼与白垩 | Builds teeth, shells, coral reefs, and the White Cliffs of Dover — the most abundant metal in the human body.<br>构筑骨骼、贝壳、珊瑚礁与多佛白崖，是人体内含量最丰富的金属元素。 |
 | 21 | **Sc** | Scandium · 钪 | 44.956 | Aerospace alloy · 航空轻合金 | Predicted by Mendeleev as 'eka-boron' eight years before discovery; tiny amounts dramatically strengthen aluminum alloys.<br>门捷列夫提前 8 年预言的“类硼”，微量加入铝中即可显著提升航空合金强度。 |
