@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Periodic Table of Gemini — 118 Elements × 6 Models · Multi-Material Themes (v2.1)</title>
+  <title>The Periodic Table of Gemini — 118 Elements × 6 Models · Themes & Sound (v2.2)</title>
   <meta name="description" content="Interactive 118-element Periodic Table of Gemini featuring the 6 Gemini element models (Hydrogen, Helium, Carbon, Neon, Argon [Retired], Nano Banana) and bilingual science trivia." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="The Periodic Table of Gemini" />
@@ -1582,6 +1582,17 @@
       flex-shrink: 0;
       border: 1px solid rgba(255, 255, 255, 0.35);
     }
+
+    /* v2.2 Sound Toggle Button */
+    .icon-btn.sound-btn.is-muted {
+      opacity: 0.68;
+    }
+
+    .icon-btn.sound-btn.is-on {
+      color: var(--accent);
+      border-color: rgba(var(--accent-rgb), 0.45);
+      background: rgba(var(--accent-rgb), 0.12);
+    }
   </style>
 </head>
 <body>
@@ -1694,6 +1705,12 @@
           </button>
         </div>
 
+        <!-- Sound Effects Toggle (v2.2) -->
+        <button type="button" class="icon-btn sound-btn is-on" id="soundToggle" title="开启 / 关闭交互音效" aria-label="Toggle sound effects" aria-pressed="true">
+          <span id="soundIcon">🔊</span>
+          <span id="soundLabel">音效</span>
+        </button>
+
         <!-- GitHub Link -->
         <a
           class="icon-btn"
@@ -1786,6 +1803,7 @@
       search: "",
       theme: "dark",
       style: "obsidian",
+      soundEnabled: true,
     };
 
     const gridEl = document.getElementById("ptableGrid");
@@ -1809,6 +1827,91 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
     }
+
+    // ---- v2.2 Zero-Dependency Web Audio Synthesizer ----
+    const SFX = (() => {
+      let ctx = null;
+      let lastHoverAt = 0;
+      const PENTATONIC = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 1174.66];
+
+      function ensureCtx() {
+        if (!state.soundEnabled) return null;
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          ctx = new AC();
+        }
+        if (ctx.state === "suspended") {
+          ctx.resume().catch(() => {});
+        }
+        return ctx;
+      }
+
+      function tone({ freq = 440, type = "sine", dur = 0.12, gain = 0.05, delay = 0, endFreq = null }) {
+        const c = ensureCtx();
+        if (!c) return;
+        const now = c.currentTime + delay;
+        const osc = c.createOscillator();
+        const g = c.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (endFreq !== null) {
+          osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + dur);
+        }
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(gain, now + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(g);
+        g.connect(c.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.02);
+      }
+
+      return {
+        hover(z) {
+          const now = performance.now();
+          if (now - lastHoverAt < 58) return;
+          lastHoverAt = now;
+          const idx = (z - 1) % PENTATONIC.length;
+          const freq = PENTATONIC[idx] * (z > 72 ? 1.25 : 1);
+          tone({ freq, type: "sine", dur: 0.075, gain: 0.022 });
+        },
+        pin(z, unpin = false) {
+          const idx = (z - 1) % 7;
+          const base = PENTATONIC[idx];
+          if (unpin) {
+            tone({ freq: base * 1.15, endFreq: base * 0.85, type: "triangle", dur: 0.11, gain: 0.032 });
+          } else {
+            tone({ freq: base, type: "triangle", dur: 0.13, gain: 0.038 });
+            tone({ freq: base * 1.5, type: "sine", dur: 0.18, gain: 0.022, delay: 0.035 });
+          }
+        },
+        model(z) {
+          const chords = {
+            1:  [523.25, 659.25, 783.99],          // Hydrogen: bright crisp
+            2:  [659.25, 880.00, 1174.66, 1318.5], // Helium: airy sparkle
+            6:  [220.00, 261.63, 329.63, 440.00],  // Carbon: deep warm
+            10: [392.00, 493.88, 587.33, 783.99],  // Neon: vibrant glow
+            18: [293.66, 349.23, 440.00],          // Argon: gentle nostalgic (retired)
+            19: [440.00, 554.37, 659.25],          // Nano Banana: playful
+          };
+          const notes = chords[z] || [440, 554.37, 659.25];
+          const wave = z === 6 ? "triangle" : "sine";
+          notes.forEach((f, i) => {
+            tone({ freq: f, type: wave, dur: 0.28, gain: 0.032, delay: i * 0.045 });
+          });
+        },
+        wave() {
+          PENTATONIC.slice(0, 10).forEach((f, i) => {
+            tone({ freq: f, type: "sine", dur: 0.24, gain: 0.024, delay: i * 0.042 });
+          });
+        },
+        toggle() {
+          tone({ freq: 520, endFreq: 680, type: "triangle", dur: 0.065, gain: 0.024 });
+        },
+      };
+    })();
+
 
     function hexToRgb(hex) {
       const h = hex.replace("#", "");
@@ -1911,6 +2014,7 @@
         btn.title = `${cat.labelEn} · ${cat.labelZh}`;
         btn.addEventListener("click", () => {
           state.filter = state.filter === cat.id && cat.id !== "all" ? "all" : cat.id;
+          SFX.toggle();
           syncUI();
         });
         legendRow.appendChild(btn);
@@ -2032,6 +2136,7 @@
         `;
 
         tile.addEventListener("mouseenter", () => {
+          SFX.hover(el.z);
           if (state.pinnedZ === null) {
             state.displayZ = el.z;
             renderDock();
@@ -2048,11 +2153,15 @@
         tile.addEventListener("click", () => {
           if (state.pinnedZ === el.z) {
             state.pinnedZ = null;
+            SFX.pin(el.z, true);
           } else {
             state.pinnedZ = el.z;
             state.displayZ = el.z;
             if (el.isGemini) {
               applyActiveModelTheme(el.z);
+              SFX.model(el.z);
+            } else {
+              SFX.pin(el.z, false);
             }
           }
           syncUI();
@@ -2092,6 +2201,7 @@
       state.displayZ = z;
       const el = BY_Z[z];
       syncUI();
+      SFX.model(z);
       showToast(`✦ Switched to ${el.geminiModel.modelName}`);
     }
 
@@ -2269,6 +2379,7 @@
       searchInput.placeholder =
         state.lang === "en" ? "Search element / symbol / Z..." : "搜索元素 / 符号 / 序号...";
 
+      if (typeof syncSoundButton === 'function') syncSoundButton();
       updateShowcaseSpec();
       renderDock();
     }
@@ -2280,6 +2391,7 @@
         void tile.offsetWidth;
         tile.classList.add("wave-pop");
       });
+      SFX.wave();
       showToast("✦ Easter Egg Unlocked: The Periodic Table of Gemini (118 Elements)");
     }
 
@@ -2343,6 +2455,7 @@
     document.querySelectorAll(".seg-btn[data-lang]").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.lang = btn.dataset.lang;
+        SFX.toggle();
         buildLegend();
         syncUI();
       });
@@ -2369,6 +2482,7 @@
         btn.classList.toggle("active", btn.dataset.style === safeId);
       });
       if (!silent) {
+        SFX.toggle();
         showToast(state.lang === "en" ? `Theme: ${meta.labelEn}` : `已切换页面风格：${meta.labelZh}`);
       }
     }
@@ -2422,10 +2536,40 @@
       }
     });
 
+
+    // Sound Toggle button (v2.2)
+    const soundToggle = document.getElementById("soundToggle");
+    const soundIcon = document.getElementById("soundIcon");
+    const soundLabel = document.getElementById("soundLabel");
+
+    function syncSoundButton() {
+      soundToggle.classList.toggle("is-on", state.soundEnabled);
+      soundToggle.classList.toggle("is-muted", !state.soundEnabled);
+      soundToggle.setAttribute("aria-pressed", String(state.soundEnabled));
+      soundIcon.textContent = state.soundEnabled ? "🔊" : "🔇";
+      soundLabel.textContent = state.lang === "en"
+        ? (state.soundEnabled ? "SFX" : "Muted")
+        : (state.soundEnabled ? "音效" : "静音");
+    }
+
+    soundToggle.addEventListener("click", () => {
+      state.soundEnabled = !state.soundEnabled;
+      try { localStorage.setItem("ptg_sound", state.soundEnabled ? "1" : "0"); } catch (_) {}
+      syncSoundButton();
+      if (state.soundEnabled) {
+        SFX.toggle();
+        showToast(state.lang === "en" ? "🔊 Sound effects ON" : "🔊 交互音效已开启");
+      } else {
+        showToast(state.lang === "en" ? "🔇 Sound effects MUTED" : "🔇 交互音效已静音");
+      }
+    });
+
     // Initialize
     let savedStyle = 'obsidian';
     try { savedStyle = localStorage.getItem('ptg_style') || 'obsidian'; } catch (_) {}
+    try { const sv = localStorage.getItem('ptg_sound'); if (sv === '0') state.soundEnabled = false; } catch (_) {}
     applyPageStyle(savedStyle, true);
+    syncSoundButton();
     buildModelSwitchers();
     buildLegend();
     buildPeriodicGrid();
