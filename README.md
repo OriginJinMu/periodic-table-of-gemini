@@ -3,11 +3,14 @@
 ![The Periodic Table of Gemini Cover](./assets/cover.png)
 
 > **在线预览 (Live Demo)**：**[https://originjinmu.github.io/periodic-table-of-gemini/](https://originjinmu.github.io/periodic-table-of-gemini/)**  
-> **完整数据文档**：[118 元素全整理 Markdown 文档](./periodic_table_of_gemini.md)
+> **完整数据文档**：[118 元素全整理 Markdown 文档](./periodic_table_of_gemini.md)  
+> **Antigravity IDE / VS Code 离线插件**：[下载最新 `.vsix` (v2.3.0)](https://github.com/OriginJinMu/periodic-table-of-gemini/releases/download/plugin-v2.3.0/periodic-table-of-gemini-2.3.0.vsix) · [所有历史版本 Releases](https://github.com/OriginJinMu/periodic-table-of-gemini/releases) · [浏览插件源码 `./plugin`](./plugin)
 
 ## 项目简介
 
-**The Periodic Table of Gemini** 是对 Google Gemini 网页版隐藏彩蛋 **The Periodic Table of Gemini** 的完整致敬与交互式开源还原（长按或连续点击模型选择器触发）。页面以暗夜霓虹视觉呈现全部 **118 个化学元素**，高亮还原 **6 大 Gemini 模型（含 Helium NEW · Argon 已退役）**（`H`、`C`、`Ne`、`Ar`、`K`）与截图原文中的 **50 Sn（Tin）** 条目，并提供中英双语切换、实时检索、类别筛选与长按彩蛋波浪动效。
+**The Periodic Table of Gemini** 是对 Google Gemini 网页版隐藏彩蛋 **The Periodic Table of Gemini** 的完整致敬与交互式开源还原（长按或连续点击模型选择器触发）。页面以暗夜霓虹视觉呈现全部 **118 个化学元素**，高亮还原 **6 大 Gemini 模型（含 Helium NEW · Argon 已退役）**（`H`、`He`、`C`、`Ne`、`Ar`、`K`）与截图原文中的 **50 Sn（Tin）** 条目，并提供中英双语切换、实时检索、类别筛选与长按彩蛋波浪动效。
+
+本仓库现已合并 **交互式网页版** 与 **Antigravity IDE / VS Code 离线插件版（`plugin/`）**，双端共享同一主库，所有 `.vsix` 安装包统一通过 **GitHub Releases** 分发。
 
 ---
 
@@ -26,7 +29,7 @@
 
 ---
 
-## 功能亮点
+## 网页版功能亮点
 
 - **完整 18 列标准周期表布局**：涵盖 1–118 号全部元素与镧系（57–71）、锕系（89–103）独立分组，支持悬浮即时预览与点击锁定详情。
 - **6 大 Gemini 模型主题联动**：收录 `H`（Hydrogen）、`He`（**Helium · NEW**）、`C`（Carbon）、`Ne`（Neon）、`Ar`（**Argon · 已退役→Carbon**）、`K`（Nano Banana），快捷键 `1`–`6` 一键切换，**长按顶部模型选择器**重现彩蛋波浪解锁动效。
@@ -37,7 +40,7 @@
 
 ---
 
-## 版本迭代历史 (Changelog)
+## 版本迭代历史 (Changelog — 网页版)
 
 仓库保留了每一个制作阶段的独立提交与 Git Tag，方便回溯体验：
 
@@ -50,6 +53,71 @@
 | **`v2.1`** | 新增 **5 种页面材质主题**（夜幕霓虹 / 磨砂玻璃 / 珍珠贝母 / 深海极光 / 极简纸感） |
 | **`v2.0`** | 更新 Gemini 模型数据：新增 **2 He · Gemini Helium**（2026-12-18），标注 **18 Ar · Argon** 已退役并路由至 Carbon，快捷键扩至 `1`–`6` |
 | **`v1.0`** | 初始开源版本：118 元素交互周期表 × 5 大 Gemini 彩蛋模型 |
+
+---
+
+## Antigravity IDE / VS Code 离线插件版（`plugin/`）
+
+![The Periodic Table of Gemini — Antigravity IDE Plugin Cover](./plugin/assets/cover.png)
+
+> 原独立仓库 `OriginJinMu/periodic-table-of-gemini-antigravity-plugin` 已合并归档至本仓库的 [`./plugin`](./plugin) 目录，`.vsix` 离线安装包统一在 [GitHub Releases](https://github.com/OriginJinMu/periodic-table-of-gemini/releases) 中发布。
+
+### 插件下载（GitHub Releases）
+
+| 版本 Tag | 安装包 | 更新内容 | 下载链接 |
+| :---: | :--- | :--- | :--- |
+| **`plugin-v2.3.0`**（最新） | `periodic-table-of-gemini-2.3.0.vsix` | 清晰度与性能优化：零模糊锐利景深立体、`rAF` 节流 3D 视差倾角 | [下载 v2.3.0](https://github.com/OriginJinMu/periodic-table-of-gemini/releases/download/plugin-v2.3.0/periodic-table-of-gemini-2.3.0.vsix) |
+| **`plugin-v2.2.0`** | `periodic-table-of-gemini-2.2.0.vsix` | 新增可开关 Web Audio 合成音效（五声音阶风铃、模型专属和弦）与景深立体 3D | [下载 v2.2.0](https://github.com/OriginJinMu/periodic-table-of-gemini/releases/download/plugin-v2.2.0/periodic-table-of-gemini-2.2.0.vsix) |
+| **`plugin-v2.1.0`** | `periodic-table-of-gemini-2.1.0.vsix` | 新增 6 种材质主题（跟随 IDE / 夜幕 / 磨砂玻璃 / 珍珠贝母 / 深海极光 / 极简纸感） | [下载 v2.1.0](https://github.com/OriginJinMu/periodic-table-of-gemini/releases/download/plugin-v2.1.0/periodic-table-of-gemini-2.1.0.vsix) |
+| **`plugin-v2.0.0`** | `periodic-table-of-gemini-2.0.0.vsix` | 同步 6 大 Gemini 模型（新增 2 He · Helium，标注 18 Ar · Argon 已退役→Carbon），快捷键扩至 `1`–`6` | [下载 v2.0.0](https://github.com/OriginJinMu/periodic-table-of-gemini/releases/download/plugin-v2.0.0/periodic-table-of-gemini-2.0.0.vsix) |
+| **`plugin-v1.0.0`** | `periodic-table-of-gemini-1.0.0.vsix` | 初始离线插件版本（118 元素 × 5 大 Gemini 彩蛋模型） | [下载 v1.0.0](https://github.com/OriginJinMu/periodic-table-of-gemini/releases/download/plugin-v1.0.0/periodic-table-of-gemini-1.0.0.vsix) |
+
+### 插件核心特性
+
+- **完整 118 元素交互周期表 & 清单双视图**：标准 18 列布局（含镧系 / 锕系）与卡片清单切换，保留 **50 Sn（Tin · 锡）** 截图原文条目。
+- **6 大 Gemini 模型联动与状态栏常驻**：快捷键 `1`–`6` 快速切换模型，可固定到右下角状态栏或一键复制模型名称。
+- **侧边栏 & 命令面板集成**：左侧 Activity Bar 同步提供紧凑视图与「展开大图」入口；支持 `Quick Pick` 模糊检索与 `Surprise Me` 随机科普。
+- **6 种材质主题 + 音效 + 3D 景深**：默认自适应 IDE 深/浅色主题，支持磨砂玻璃 / 珍珠贝母 / 深海极光 / 夜幕 / 极简纸感，内置可开关 Web Audio 合成音效与零模糊 3D 景深视差。
+- **纯离线零依赖**：全部 118 条元素数据、样式与脚本均打包在本地 `.vsix` 内，无需联网或额外安装 npm 依赖。
+
+### 安装方式
+
+**图形界面安装（推荐）**：下载 `periodic-table-of-gemini-2.3.0.vsix` → 在 Antigravity IDE / VS Code 中按 `Ctrl+Shift+X`（macOS `Cmd+Shift+X`）→ 右上角 `...` → **Install from VSIX...** 选择安装包；必要时执行 `Developer: Reload Window`。
+
+**命令行安装**：
+
+```bash
+# Google Antigravity IDE
+antigravity --install-extension periodic-table-of-gemini-2.3.0.vsix
+
+# Visual Studio Code
+code --install-extension periodic-table-of-gemini-2.3.0.vsix
+```
+
+### 插件常用快捷键与配置
+
+- 打开主周期表面板：`Ctrl+Alt+G`（macOS `Cmd+Alt+G`）
+- 面板内快捷键：`←` / `→` 切换相邻元素、`1`–`6` 速切 Gemini 模型、`/` 聚焦搜索、`Esc` 清空或取消锁定
+- `settings.json` 配置项：`periodicTableOfGemini.defaultLanguage`（`"bilingual"` | `"zh"` | `"en"`）、`periodicTableOfGemini.showStatusBar`（`true` | `false`）
+
+### 插件源码目录（`./plugin`）
+
+```text
+plugin/
+├── package.json          # 扩展清单、命令、快捷键、侧边栏视图与配置声明
+├── extension.js          # 扩展宿主入口（状态栏、Webview 面板、侧边栏与持久化状态）
+├── README.md             # 插件内置说明文档
+├── LICENSE               # GPL-3.0 开源协议
+├── assets/               # 插件封面与共同作者头像
+│   ├── cover.png
+│   └── gemini-neon-avatar.jpg
+└── media/
+    ├── elements.json     # 全部 118 个元素中英双语数据、网格坐标与模型元数据
+    ├── webview.css       # 响应式布局、材质主题与 IDE 变量适配
+    ├── webview.js        # 周期表/清单渲染、音效、3D 景深与键盘导航逻辑
+    ├── icon.png          # 128×128 扩展图标
+    └── activity-icon.svg # Activity Bar 单色矢量图标
+```
 
 ---
 
@@ -69,4 +137,5 @@
 | 头像 | 角色 | 名称 | 主页 / 联系 |
 | :---: | :--- | :--- | :--- |
 | — | **作者 (Author)** | **OriginJinMu** | [@OriginJinMu](https://github.com/OriginJinMu) |
-| <img src="./assets/gemini-avatar.jpg" width="48" height="48" alt="Gemini Avatar" /> | **共同作者 (Co-author)** | **Gemini** | `gemini@google.com` |
+| <img src="./assets/gemini-avatar.jpg" width="48" height="48" alt="Gemini Avatar" /> | **共同作者 (Co-author · 网页版)** | **Gemini** | `gemini@google.com` |
+| <img src="./plugin/assets/gemini-neon-avatar.jpg" width="48" height="48" alt="Gemini-Neon Avatar" /> | **共同作者 (Co-author · 插件版)** | **Gemini-Neon** | `antigravity@google.com` |
